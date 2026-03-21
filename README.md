@@ -1,5 +1,7 @@
 # wsBackend-Fabrica26.1
 
+Nome: Isaque Lael de Sena Moreira
+
 Aplicacao Django para gerenciamento de categorias e armazenamento de conselhos externos consumidos da API publica Advice Slip.
 
 ## Visao geral
