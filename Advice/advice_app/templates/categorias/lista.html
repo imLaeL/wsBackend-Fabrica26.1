@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Minhas Categorias</h2>
+    <a href="{% url 'categoria-criar' %}" class="btn btn-primary">Nova Categoria</a>
+</div>
+
+<div class="row">
+    {% for categoria in categorias %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ categoria.nome }}</h5>
+                <p class="card-text text-muted">{{ categoria.descricao }}</p>
+                <hr>
+                <h6>Conselhos nesta categoria:</h6>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for advice in categoria.conselhos.all %}
+                        <li class="list-group-item small italic text-secondary">"{{ advice.texto }}"</li>
+                    {% empty %}
+                        <li class="list-group-item small text-muted">Nenhum conselho salvo.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer bg-transparent border-top-0 pb-3">
+                <a href="{% url 'categoria-editar' categoria.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <a href="{% url 'categoria-deletar' categoria.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

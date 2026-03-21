@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow p-4 mx-auto text-center" style="max-width: 600px;">
+    <h3 class="mb-4">Gerar Novo Conselho Externo</h3>
+    <p class="text-muted small">Ao clicar em salvar, buscaremos um conselho aleatório na API e o salvaremos na categoria escolhida.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-4 text-start">
+            <label class="form-label font-weight-bold">Onde deseja salvar o conselho?</label>
+            {{ form.categoria }} </div>
+        
+        <button type="submit" class="btn btn-warning btn-lg w-100 font-weight-bold">
+            ✨ Buscar e Salvar Conselho
+        </button>
+    </form>
+</div>
+{% endblock %}
