@@ -1,8 +1,6 @@
 from django.db import models
-import uuid
 
 class Categoria(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     nome = models.CharField(max_length=100)
     descricao = models.TextField(blank=True)
     cor_etiqueta = models.CharField(max_length=7, default="#ffffff") # Ex: Hexadecimal
