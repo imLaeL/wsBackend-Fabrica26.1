@@ -2,6 +2,7 @@ import requests
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from .models import Categoria, Advice
+from .forms import CategoriaForm, AdviceForm
 
 class CategoriaListView(ListView):
     model = Categoria
@@ -10,13 +11,13 @@ class CategoriaListView(ListView):
 
 class CategoriaCreateView(CreateView):
     model = Categoria
-    fields = ['nome', 'descricao']
+    form_class = CategoriaForm
     template_name = 'categorias/form.html'
     success_url = reverse_lazy('categoria-lista')
 
 class CategoriaUpdateView(UpdateView):
     model = Categoria
-    fields = ['nome', 'descricao']
+    form_class = CategoriaForm
     template_name = 'categorias/form.html'
     success_url = reverse_lazy('categoria-lista')
 
@@ -28,7 +29,7 @@ class CategoriaDeleteView(DeleteView):
 
 class AdviceCreateFromExternalView(CreateView):
     model = Advice
-    fields = ['categoria']
+    form_class = AdviceForm
     template_name = 'advices/gerar_conselho.html'
     success_url = reverse_lazy('categoria-lista')
 
